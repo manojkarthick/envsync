@@ -1,0 +1,41 @@
+[project]
+name = "envsync"
+version = "0.1.0"
+description = "Sync gitignored per-repository files across machines using 1Password Documents"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Manoj Karthick", email = "manojkarthick@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "click>=8.5.1",
+    "onepassword-sdk>=0.5.0",
+    "rich>=15.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/manojkarthick/envsync"
+Repository = "https://github.com/manojkarthick/envsync"
+Issues = "https://github.com/manojkarthick/envsync/issues"
+
+[project.scripts]
+envsync = "envsync.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+    "ty>=1.1.0",
+]
+
+[tool.ruff]
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
