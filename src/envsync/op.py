@@ -26,7 +26,7 @@ T = TypeVar("T")
 try:
     _INTEGRATION_VERSION = f"v{version('envsync')}"
 except PackageNotFoundError:
-    _INTEGRATION_VERSION = "v0.1.0"
+    _INTEGRATION_VERSION = "v0.1.0"  # x-release-please-version
 
 
 class OpError(RuntimeError):
